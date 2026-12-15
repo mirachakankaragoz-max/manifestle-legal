@@ -218,6 +218,8 @@ account, we store the following under your account identifier:</p>
   <tr><td>Sign-in identity: your account identifier, the sign-in provider, and the email address and name your Apple or Google account gives us</td><td>Sign you in and keep your account recoverable. Firebase Authentication holds the email address; it is never shown to friends. The name is saved on your profile and shown to accepted Shared Manifest friends only while you have no username</td></tr>
   <tr><td>Username, chosen avatar, chosen Luna persona</td><td>Identity for Shared Manifest and personalization of Luna. A username in a saved greeting can be included in AI chat history as explained in section 3</td></tr>
   <tr><td>Whether you have ever had Manifestle Plus</td><td>Kept in your private journey backup so it is restored with it. It contains no payment details, and the store, not this record, decides what you can use. Your current Plus status (free, active, or expired) is read from the store on your device and isn’t stored with your account; Luna chat requests only say whether to use Luna Memory (section 3). Versions before 1.2 also copy that status and your sign-in provider to your profile, where accepted Shared Manifest friends’ apps can read them; 1.2 stops this and removes both from your profile the next time it syncs</td></tr>
+  <tr><td>Your Luna’s look: her skin and the pieces she is wearing</td><td>Show your Luna to accepted Shared Manifest friends. Stored on your profile. Her mood, your Stardust, your wishes and pieces she is not wearing are never part of it (section 5)</td></tr>
+  <tr><td>Petting: the last day you petted each friend’s Luna</td><td>Let that friend see you petted their Luna that day. Deleted when your friendship ends (section 5)</td></tr>
   <tr><td>Notification token</td><td>Deliver Shared Manifest and reminder notifications</td></tr>
   <tr><td>Shared Manifest content: shared journeys, their date ranges, and your daily entries and notes in them</td><td>Show the shared journey to the friend you share it with. Deleted for both of you when its creator ends it or your friendship ends (section 5)</td></tr>
   <tr><td>Your friends: invitations you send or receive, your friendships, and the people you block, with the name shown for each blocked person</td><td>Run Shared Manifest and keep a block in place. Manifestle never reads your phone’s contacts</td></tr>
@@ -241,6 +243,11 @@ title, daily entries, and notes — is visible to the member you share it with. 
 in a shared journey that you would not want that person to read.</p>
 <p>The zodiac sign derived from your birth date is visible to accepted Shared Manifest friends.
 Your birth date is not.</p>
+<p><strong>Your Luna and petting.</strong> Accepted Shared Manifest friends see how your Luna looks:
+her skin and the pieces she is wearing. They do not see her mood, your Stardust, your wishes, or
+pieces you have but she is not wearing. Once a day you can pet a friend’s Luna. We keep only the
+last day each of you petted the other’s Luna, so the other person can see it. No count is kept and
+no notification is sent. This record is deleted when your friendship ends.</p>
 <p><strong>When a shared journey or a friendship ends.</strong> When the person who created a shared
 journey ends it, the journey is deleted for both of you: every daily entry and note in it, and the
 other member’s archived copy. The creator can choose to keep their own copy in Archive. If you leave
