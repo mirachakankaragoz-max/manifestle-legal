@@ -63,8 +63,8 @@ uygulamanın davranışı çelişiyorsa bunu bir hata olarak kabul et ve
       Luna’nın oluşturduğu hiçbir burç yorumunu, rüya yorumunu ya da Ay Işığı mesajını içermez. Çıkış yaparak,
       uygulamayı yeniden kurarak veya başka bir yerde giriş yaparak günlük hakların yenilenmesini
       önler.</li>
-  <li><strong>Rüya Günlüğü için hesap gerekir.</strong> Kaydettiğin rüyalar bağlı yolculuğunla
-      birlikte özel olarak yedeklenir. Yapay zekâ izninle, Luna’dan rüyayı okumasını istediğinde
+  <li><strong>Rüya Günlüğü için hesap gerekir.</strong> iOS’ta bir misafir önce bir rüyasını ücretsiz
+      okutabilir. Kaydettiğin rüyalar bağlı yolculuğunla birlikte özel olarak yedeklenir. Yapay zekâ izninle, Luna’dan rüyayı okumasını istediğinde
       veya o rüyanın kayıtlı yorum sohbetinde takip mesajı gönderdiğinde rüya metni OpenAI’a gönderilir;
       ikinci durumda kayıtlı yorum da eklenir.</li>
   <li><strong>Ay Işığı için de hesap gerekir ve yazdıklarından hiçbiri gönderilmez.</strong>
@@ -89,6 +89,11 @@ yolculuğunu bağlı hesaba eşitlemek yerine cihazında saklar:</p>
   <li>Günlük buluşmaların, ruh hâllerin ve notların.</li>
   <li>Luna ilerlemen, görünüm seçimlerin, hatırlatıcı saatin, görünüm ve dil tercihlerin.</li>
   <li>Uygulamayı ilk açtığında seçtiğin doğum tarihin ve burcun.</li>
+  <li>iOS’ta, misafir olarak ücretsiz okuttuğun rüya ve Luna’nın onun için yaptığı yorum; günlüğündeki
+      bir rüya gibi tutulur.</li>
+  <li>iOS’ta, uygulamayı ilk açtığında en çok neyi büyütmek istediğine verdiğin cevap (aşk, huzur
+      veya özgüven gibi). Bulut yedeğinin bir parçası değildir; ancak satın aldığın bir okuma bu
+      cevaba göre yazılabilir (3. bölüm).</li>
   <li>Misafir olarak kaldığın sürece bugünkü ücretsiz hakkının ne kadarını kullandığın — Luna’nın
       cevapladığı mesajlar. Ürünün bu yerel hak kullanım sayıları yalnızca o cihazda tutulur, yüklenmez ve her gün
       sıfırlanır. Bir hesap bağlarsan 4. bölümde açıklanan sınırlı günlük kullanım işaretleri ayrıca o
@@ -97,8 +102,12 @@ yolculuğunu bağlı hesaba eşitlemek yerine cihazında saklar:</p>
 <p>Bu, misafir oturumundan hiç veri gönderilmediği anlamına gelmez; verinin nerede saklandığını
 açıklar. Yapay zekâ izninle seçili konuşma verileri 3. bölümde anlatıldığı gibi sunucumuza ve
 OpenAI’a gönderilir. Misafir yapay zekâ istekleri için Firebase anonim kimlik doğrulaması,
-App Check ve sunucudaki istek/kötüye kullanım kayıtları da kullanılır. Kristal Küre, Rüya
-Günlüğü ve Ay Işığı için bağlı hesap gerekir.</p>
+App Check ve sunucudaki istek/kötüye kullanım kayıtları da kullanılır. Rüya Günlüğü ve Ay Işığı
+için bağlı hesap gerekir. Android’de Kristal Küre için de gerekir. iOS’ta bir misafir bir günlük
+Kristal Küre burç yorumunu ve bir rüya okumasını ücretsiz alabilir. Her birini yalnızca bir kez
+verebilmek için sunucumuz, misafirin anonim hesap kimliği altında hangi ücretsiz okumanın ne zaman
+verildiğini kaydeder. Bu kayıt hiçbir metin içermez, otomatik olarak sona ermez, hesabını bağlarsan
+o hesapta kalır ve o hesap silindiğinde kaldırılır.</p>
 <p>Uygulamayı silmek bu yerel veriyi cihazdan kaldırır. Ancak bağlı bir hesabın buluttaki kopyası
 uygulamayı silmekle <em>silinmez</em> — 9. bölüme bak. iOS’ta ayrı bir sistem yedeği, aşağıda
 açıklandığı şekilde bir kopyayı saklayabilir.</p>
@@ -119,9 +128,8 @@ sunucularımıza ya da başka birine göndermez. Kayıtlar Apple Sağlık’ta k
 veya silebilirsin. Seçeneği kapatmak yeni kayıtları durdurur.</p>
 
 <h2>3. Luna’nın yapay zekâ cevapları</h2>
-<p>Luna’nın cevapları <strong>OpenAI API</strong> kullanılarak yazılır. Manifestle, Luna ilk kez cevap
-verecekken veya bir yapay zekâ özelliği OpenAI’a ilk kez veri gönderecekken senden açıkça izin
-ister. Sen izin vermeden bu bölümde açıklanan verilerin hiçbirini OpenAI’a göndermez. İznini
+<p>Luna’nın cevapları <strong>OpenAI API</strong> kullanılarak yazılır. Manifestle, bir yapay zekâ
+özelliği güncel açıklama kapsamında OpenAI’a veri göndermeden önce senden açıkça izin ister. Sen izin vermeden bu bölümde açıklanan verilerin hiçbirini OpenAI’a göndermez. İznini
 istediğin zaman <em>Ayarlar → Luna’nın Yapay Zekâ Yanıtları</em> bölümünden geri alabilirsin;
 uygulama yeni yapay zekâ isteklerini durdurur. Daha önce gönderilmiş istekler geri alınamaz.</p>
 
@@ -130,7 +138,8 @@ uygulama yeni yapay zekâ isteklerini durdurur. Daha önce gönderilmiş istekle
   <li>Az önce yazdığın mesaj.</li>
   <li>O konuşmadaki manifest niyetinden bir kesit. Yorum üzerine sohbetlere ilgisiz bir manifestin niyeti eklenmez.</li>
   <li>O konuşmanın en fazla son 10 mesajı; her mesaj için uzunluk sınırı uygulanır.</li>
-  <li>Manifestle Plus’ı aktif bağlı hesaplarda, varsa Luna’nın önceki sohbetlerden oluşan kısa hafızası.</li>
+  <li>Manifestle Plus’ı aktif bağlı hesaplarda, varsa Luna’nın önceki sohbetlerden oluşan kısa
+      hafızası ve iOS’ta Luna’nın hep hatırlamasını istediğin notlar.</li>
   <li>Uygulama dilin ve seçtiğin Luna kişiliği.</li>
 </ul>
 <p><strong>Luna’nın Hafızası.</strong> Manifestle Plus’ı aktif bağlı hesaplarda sunucumuz, yakın
@@ -138,10 +147,19 @@ sohbeti kullanarak kısa hafızayı belirli aralıklarla güncellemesini OpenAI�
 hafıza tercihler, önemli kişiler, hedefler, rutinler ve dönüm noktaları gibi yararlı ayrıntılarla
 sınırlıdır. Modele hassas özellikleri, kimlik bilgilerini, kesin konumu, finansal ayrıntıları,
 tanıları veya geçici ruh hâllerini çıkarmaması ya da saklamaması talimatını veririz. Oluşan hafıza
-Firebase’de hesabının altında özel olarak saklanır, yalnızca Plus aktifken gelecekteki Luna
-sohbetlerine dahil edilir ve Ortak Manifest arkadaşlarına hiçbir zaman gösterilmez. Plus sona
+Firebase’de hesabının altında özel olarak saklanır, yalnızca Plus aktifken kullanılır (gelecekteki
+Luna sohbetlerinde ve iOS’ta aşağıda anlatılan Luna’nın mektuplarında ve Haftalık Ayna’da) ve Ortak
+Manifest arkadaşlarına hiçbir zaman gösterilmez. Plus sona
 ererse hafıza duraklatılır; yine de <em>Ayarlar → Luna’nın Hafızası</em> bölümünden görebilir veya
 temizleyebilirsin. Yorum üzerine sohbetler uygun mevcut hafızayı kullanabilir; ancak o yorumdan veya konuşmadan hafızayı güncellemez.</p>
+<p><strong>Luna’nın hep hatırlamasını istediğin notlar</strong> (<em>yalnızca iOS</em>). Bağlı bir
+hesapta Plus aktifken, Luna’nın hep hatırlaması için kendi sözlerinle en fazla 5 kısa not
+yazabilirsin. Sunucumuz her notu OpenAI kullanmadan kontrol eder ve kriz belirtisi taşıyan bir notu
+kaydetmez. Notlar Luna’nın Hafızası ile birlikte özel olarak saklanır ve Luna sana cevap verirken,
+mektuplarından birini yazarken veya Haftalık Aynanı yazarken hafızayla birlikte OpenAI’a gönderilir.
+Hafızanın otomatik güncellemeleri bu notları hiçbir zaman değiştirmez. Plus sona ererse notlar
+duraklatılır; yine de onları kaldırabilirsin. Luna’nın Hafızası’nı temizlemek veya hesabını silmek
+onları kaldırır.</p>
 <p>Luna’nın <strong>Kristal Küre burç yorumları</strong> da aynı şekilde ve aynı izinle yazılır. Bir burç yorumu
 için yeni bir istek gönderdiğinde burcun, yorumun günlük mü haftalık mı olduğu, hangi takvim gününe ait olduğu,
 uygulama dilin ve seçtiğin Luna kişiliği gönderilir. Bu ilk yorum isteğine kayıtlı doğum tarihin
@@ -161,10 +179,56 @@ hiçbiri dahil edilmez — ne bir manifest, ne bir mesaj, ne bir buluşma, ne de
 Küre burç yorumundan farklı olarak burcun bile gönderilmez. Luna’nın yazdığı mesaj
 o gün için cihazında ve aşağıda açıklanan geçici sunucu tekrar deneme/kurtarma kaydında tutulur;
 yolculuk yedeğinin bir parçası olarak eşitlenmez.</p>
+<p>Sonraki dört paragraftaki özellikler yalnızca iOS’tadır. Her biri bağlı hesap gerektirir ve aynı
+şekilde, aynı izinle yazılır.</p>
+<p><strong>Luna’nın mektupları.</strong> Üçüncü mektuptan itibaren Plus üyesi için Luna mektubu
+Luna’nın Hafızası’ndan, hep hatırlamasını istediğin notlardan ve son yedi buluşma gününün her birindeki
+en son buluşmanın ruh hâlinden (tarih olmadan, her biri tek bir ruh hâli kelimesi) yazabilir.
+Buluşma notların hiçbir zaman gönderilmez. Luna’nın yazdığı sözler, hesabını silene kadar
+mektuplarınla birlikte tutulur (4. bölüm). Plus yoksa veya gönderilecek bir şey yoksa mektup önceden
+yazılmış hâliyle gelir ve OpenAI’a hiçbir şey gitmez.</p>
+<p><strong>Rüya Örgüsü.</strong> Plus üyesi için veya tek bir Rüya Örgüsü satın aldığında Luna, son
+okunan 3 ila 10 rüyan boyunca tek bir okuma yazabilir. Uygulama, Luna’nın bu rüyaların her biri için
+daha önce yazdıklarını (başlığını, sembollerini ve kapanış cümlesini) her rüyanın günü ve bir
+tanımlayıcıyla birlikte gönderir; sunucumuz bunları yalnızca rüyaları sıraya koymak ve aynı rüya
+grubunu sonra tanımak için kullanır, OpenAI ise yalnızca Luna’nın cümlelerini alır. Yazdığın rüyalar
+hiçbir zaman gönderilmez. Sunucumuz önce bu cümleleri OpenAI kullanmadan kontrol eder: birinde kriz
+belirtisi varsa uygulama bunun yerine destek yönlendirmesi gösterir ve OpenAI’a hiçbir şey
+gönderilmez. En son Rüya Örgüsü, yapıldığı rüyalardan birini veya hesabını silene kadar hesabında
+tutulur (4. bölüm); satın aldığın tek bir Rüya Örgüsü ayrıca, sen onu veya hesabını silene kadar
+okumalarınla birlikte tutulur.</p>
+<p><strong>Luna’nın Haftalık Aynası.</strong> Plus üyesi için Luna haftana dair bir yansıma
+yazabilir. Uygulama o haftaki buluşmalarda seçtiğin ruh hâllerini günleriyle, o haftanın okunan
+rüyaları için Luna’nın adlandırdığı sembolleri, en son güncellenen 3 manifestinin tanımlayıcılarını ve
+varsa burcunu gönderir. Sunucumuz bu manifestlerin ilk 140 karakterini yedeğinden okur ve Luna’nın
+Hafızası’nı ve hep hatırlamasını istediğin notları ekler. OpenAI her buluşmanın haftanın hangi günü
+olduğunu ve ruh hâlini, her rüyanın haftanın hangi günü olduğunu ve sembollerini, bu manifest
+başlangıçlarını, Luna’nın Hafızası’nı ve notlarını ve burcuna göre hesaplanan gelecek haftanın
+gökyüzünü alır. Buluşma notların, sohbetlerin ve rüya metinlerin hiçbir zaman gönderilmez. Sunucumuz
+önce bu manifestleri OpenAI kullanmadan kontrol eder: son 14 gün içinde mühürlenmiş biri kriz
+belirtisi taşıyorsa uygulama bunun yerine destek yönlendirmesi gösterir ve OpenAI’a hiçbir şey
+gönderilmez; daha eski biri dışarıda bırakılır. Ayna, sen onu veya hesabını silene kadar hesabında
+tutulur (4. bölüm).</p>
+<p><strong>Satın aldığın okumalar.</strong> Doğum Gökyüzün, Önündeki Yıl ve İki Gökyüzü Bir Arada,
+birini satın aldığında veya Plus’ın her ücretli ayıyla gelen okumayı kullandığında yazılır. Telefonun
+burçları doğum günlerinden hesaplar; doğum günlerinin kendisi hiçbir zaman gönderilmez, ancak burçlar
+birinin kabaca ne zaman doğduğunu gösterebilir. Her istek ayrıca uygulama dilini ve seçtiğin Luna
+kişiliğini içerir.</p>
+<ul>
+  <li><strong>Doğum Gökyüzün:</strong> doğum gününde Güneş, Ay, Merkür, Venüs, Mars, Jüpiter ve
+      Satürn’ün burçları ve varsa uygulamayı ilk açtığında seçtiğin odak.</li>
+  <li><strong>Önündeki Yıl:</strong> bir burç ve yılın başladığı ay (sunucumuz yılın gökyüzünü
+      bunlardan hesaplar) ve varsa odağın.</li>
+  <li><strong>İki Gökyüzü Bir Arada:</strong> senin yedi gezegen burcun, diğer kişinin yedi gezegen
+      burcu ve onun senin için kim olduğu (arkadaş, aile, partner veya yakın biri). Onun doğum günü
+      telefonunda kalır. Onun için girebileceğin ilk ad, okumayla birlikte hesabında tutulur ve
+      OpenAI’a hiçbir zaman gönderilmez. Odağın gönderilmez.</li>
+</ul>
+<p>Her okuma, sen onu veya hesabını silene kadar hesabında tutulur (4. bölüm).</p>
 <p><strong>Kayıtlı bir yorum üzerine sohbet.</strong> Kaydedilmiş bir rüya yorumu veya Kristal Küre burç yorumu hakkında Luna’dan yeni bir takip yanıtı istediğinde, kayıtlı okuma da yeni mesajın, o konuşmadaki son mesajlar ve uygun Luna Hafızası ile birlikte gönderilir. Bağlam; başlığı, yorumun tamamını, kapanış cümlesini, okuma türünü ve referansını, ilgili tarihleri ve özgün yorumun dilini içerir. Rüya sohbetine özgün rüya metni ve yorumdaki semboller; burç sohbetine burcun ve günlük veya haftalık dönem bilgisi de eklenir. Özgün yorum son mesajların dışında kalsa bile yapay zekâ işlemesi gerektiren her takip yanıtında aynı kayıtlı kaynak kullanılır. Bir rüya sohbetinin bağlama duyarlı güvenlik değerlendirmesinde OpenAI ayrıca son mesajı, kaynak rüyayı, önceki yorumu ve yakın konuşma geçmişini işleyebilir.</p>
 <p>Okuma sohbetini ve yerleşik ilk selamlamasını oluşturmak yerel bir işlemdir; cihazda kayıtlı bir yorumu görmek tek başına yeni bir yorum üretmez. Takip mesajını göndermek veya yeniden denemek için güncel yapay zekâ izni gerekir. Tamamlanmış bir yanıt kurtarılırken yeni bir OpenAI üretimi yerine kayıtlı sonuç dönebilir.</p>
 
-<p>Giriş sağlayıcındaki adını, e-posta adresini veya kayıtlı doğum tarihini OpenAI isteklerine <strong>ayrı profil alanları olarak eklemeyiz</strong>. Yakın konuşma geçmişindeki yerel bir selamlama Manifestle kullanıcı adını içerebilir; bu nedenle kullanıcı adın, o konuşmada kendin yazmasan da OpenAI’a ulaşabilir. Mesajlarında, niyetinde, rüyanda, kayıtlı yorumunda veya izin verilen Luna Hafızası’nda yer alan kimlik belirleyici ayrıntılar da işlenebilir. İstekler,
+<p>Giriş sağlayıcındaki adını, e-posta adresini veya kayıtlı doğum tarihini OpenAI isteklerine <strong>ayrı profil alanları olarak eklemeyiz</strong>. Satın aldığın bir okuma için gönderilen gezegen burçları, yukarıda açıklandığı gibi kabaca ne zaman doğduğunu gösterebilir. Yakın konuşma geçmişindeki yerel bir selamlama Manifestle kullanıcı adını içerebilir; bu nedenle kullanıcı adın, o konuşmada kendin yazmasan da OpenAI’a ulaşabilir. Mesajlarında, niyetinde, rüyanda, kayıtlı yorumunda veya izin verilen Luna Hafızası’nda yer alan kimlik belirleyici ayrıntılar da işlenebilir. İstekler,
 kötüye kullanım sınırlarını ve bağlı hesaba ait günlük hakları uygulayabilmemiz için kimlik
 doğrulamalıdır. Sunucumuz ayrıca kötüye kullanımın önlenmesi için hesap kimliğinden türetilen tek
 yönlü, takma adlı bir özeti OpenAI’a gönderir; bu özet Luna’nın istemine dahil edilmez ve özgün Firebase hesap kimliği bu alanda gönderilmez.</p>
@@ -186,8 +250,8 @@ kapsamında güvenlik ve kötüye kullanım önleme için gerektiğinde daha uzu
 <a href="https://developers.openai.com/api/docs/guides/your-data">API veri denetimleri</a>.
 Kendi
 sunucularımızda, tekrarlanan bir istekte yeniden üretim yapmadan veya bir hak daha kullanmadan
-cevabı kurtarabilmek için Luna’nın cevap, burç yorumu, rüya yorumu ya da Ay Işığı mesajı
-metni saklanır. Bu istek kayıtlarına 30 günlük sona erme süresi atanır; veritabanının otomatik
+cevabı kurtarabilmek için Luna’nın cevap, burç yorumu, rüya yorumu, Ay Işığı mesajı, mektup,
+Rüya Örgüsü ya da Haftalık Ayna metni saklanır. Bu istek kayıtlarına 30 günlük sona erme süresi atanır; veritabanının otomatik
 silme işlemi eşzamansız çalıştığından daha sonra tamamlanabilir. Hesap silme başarıyla
 tamamlandığında da kaldırılırlar. İstek sayıları, zamanları ve kötüye kullanım önleme kayıtları,
 saklanan cevap metninden ayrıdır.
@@ -201,8 +265,10 @@ biçimde tespit edemez, acil durumları izleyemez veya senin adına acil yardım
 
 <h2>4. Hesap bağladığında bulutta saklanan veriler</h2>
 <p>Hesap bağlamak isteğe bağlıdır: iOS’ta Apple veya Google ile, Android’de Google ile giriş
-yapabilirsin. Ortak Manifest (sosyal özellik), Kristal Küre, Rüya Günlüğü, Ay Işığı ve bulut
-yedekleme/geri yükleme için bağlı hesap gerekir. Bir hesap bağladığında
+yapabilirsin. Ortak Manifest (sosyal özellik), Rüya Günlüğü, Ay Işığı, Kristal Küre (iOS’ta bir
+misafirin tek ücretsiz günlük burç yorumundan sonra), Luna’nın Hafızası, bulut yedekleme/geri yükleme
+ve iOS’ta Hafıza’dan yazılan Luna mektupları, Rüya Örgüsü, Haftalık Ayna ve satın aldığın okumalar
+için bağlı hesap gerekir. Bir hesap bağladığında
 hesap kimliğin altında şunları saklarız:</p>
 
 <table>
@@ -212,15 +278,22 @@ hesap kimliğin altında şunları saklarız:</p>
   <tr><td>Rüya Günlüğü: yazdığın rüyalar ve Luna’nın her biri için yaptığı yorum</td><td>Cihazını değiştirdiğinde ya da kaybettiğinde rüyalarının sende kalması için. Yolculuğunla birlikte gizli tutulur ve Ortak Manifest’teki arkadaşların dahil kimseye gösterilmez</td></tr>
   <tr><td>Kayıtlı okuma sohbetleri: kaynak rüya veya burç yorumu, yorumu ve üst verileri ile takip mesajları</td><td>Aynı özel konuşmayı ve özgün bağlamını cihazlar arasında geri yüklemek. Ortak Manifest arkadaşlarıyla paylaşılmaz</td></tr>
   <tr><td>Luna profili: evre, bağ, kilometre taşları, görünüm, hatırlatıcı saati, görünüm ve dil tercihleri</td><td>Luna’yı cihazlar arasında aynı tutmak</td></tr>
-  <tr><td>Luna’nın Hafızası: Luna sohbetlerinden yararlı ayrıntıları içeren kısa bir küme</td><td>Bağlı Plus hesaplarında sohbetler arasında devamlılık sağlamak. Özeldir, Ayarlar’dan görülebilir veya temizlenebilir ve yalnızca 3. bölümde açıklanan Luna sohbeti ile hafıza güncelleme işlemleri için OpenAI’a gönderilir</td></tr>
-  <tr><td>Doğum tarihin</td><td>Bir hesap bağladığında, başka bir cihazda geri gelebilmesi için özel yolculuğunla birlikte saklanır. Ortak Manifest arkadaşlarına gösterilmez ve profilinden OpenAI isteklerine otomatik eklenmez. 3. bölümde açıklanan içerikte yer alan kişisel ayrıntılar yine de işlenebilir.</td></tr>
-  <tr><td>Burcun</td><td>Doğum tarihinden çıkarılan burç. Kabul edilmiş Ortak Manifest arkadaşların bunu avatarının yanında görebilir. Kristal Küre burç yorumu üretilirken ve o kayıtlı burç yorumu üzerine sohbetlerde OpenAI’a gönderilir (3. bölüm). Burcun, paylaştığın yazılarda veya uygun Luna Hafızası’nda da yer alabilir. Diğer istekler profilindeki burç alanını otomatik eklemez.</td></tr>
+  <tr><td>Luna’nın Hafızası: Luna sohbetlerinden yararlı ayrıntıları içeren kısa bir küme</td><td>Bağlı Plus hesaplarında sohbetler arasında devamlılık sağlamak. Özeldir, Ayarlar’dan görülebilir veya temizlenebilir ve yalnızca 3. bölümde açıklanan Luna sohbeti, mektup, Haftalık Ayna ve hafıza güncelleme işlemleri için OpenAI’a gönderilir</td></tr>
+  <tr><td>Luna’nın hep hatırlamasını istediğin notlar (<em>yalnızca iOS</em>): kendi sözlerinle en fazla 5 kısa not</td><td>Luna’nın Hafızası ile birlikte özel olarak saklanır ve yalnızca 3. bölümde açıklandığı gibi OpenAI’a gönderilir. Onları kaldırdığında, Luna’nın Hafızası’nı temizlediğinde veya hesabını sildiğinde kaldırılır. Değişiklikleri sınırlamak için tutulan, onları son zamanlarda ne sıklıkla değiştirdiğine dair küçük, yalnızca sunucuda duran bir sayım hesabını silene kadar kalır</td></tr>
+  <tr><td>Doğum tarihin</td><td>Bir hesap bağladığında, başka bir cihazda geri gelebilmesi için özel yolculuğunla birlikte saklanır. Ortak Manifest arkadaşlarına gösterilmez ve profilinden OpenAI isteklerine otomatik eklenmez. Satın aldığın bir okuma için gönderilen gezegen burçları kabaca ne zaman doğduğunu gösterebilir ve 3. bölümde açıklanan içerikte yer alan kişisel ayrıntılar yine de işlenebilir.</td></tr>
+  <tr><td>Burcun</td><td>Doğum tarihinden çıkarılan burç. Kabul edilmiş Ortak Manifest arkadaşların bunu avatarının yanında görebilir. Kristal Küre burç yorumu üretilirken ve o kayıtlı burç yorumu üzerine sohbetlerde OpenAI’a gönderilir; iOS’ta Önündeki Yıl için gönderilen burç olabilir ve sunucumuz Haftalık Ayna için gelecek haftanın gökyüzünü bundan hesaplar (3. bölüm). Burcun, paylaştığın yazılarda veya uygun Luna Hafızası’nda da yer alabilir. Diğer istekler profilindeki burç alanını otomatik eklemez.</td></tr>
   <tr><td>Takvim günü ile o gün kullandığın Kristal Küre, rüya yorumu ve Ay Işığı hakları</td><td>Bağlı hesabın kalan haklarını çıkış, yeniden kurulum veya başka bir cihazda giriş sonrasında tutarlı kılmak için. Bu özel işaretler hiçbir manifest, mesaj, rüya, burç yorumu, rüya yorumu ya da Ay Işığı mesajı içermez ve arkadaşlarına gösterilmez</td></tr>
   <tr><td>Giriş kimliğin: hesap tanımlayıcın, giriş sağlayıcısı ve Apple veya Google hesabının bize verdiği e-posta adresi ile ad</td><td>Giriş yapmanı sağlamak ve hesabını kurtarılabilir tutmak. E-posta adresini Firebase Authentication saklar; arkadaşlarına asla gösterilmez. Ad profilinde saklanır ve yalnızca bir kullanıcı adın yokken kabul edilmiş Ortak Manifest arkadaşlarına gösterilir</td></tr>
   <tr><td>Kullanıcı adı, seçtiğin avatar, seçtiğin Luna kişiliği</td><td>Ortak Manifest için kimlik ve Luna’yı kişiselleştirmek. Kayıtlı selamlamadaki kullanıcı adı, 3. bölümde açıklandığı gibi yapay zekâ sohbet geçmişine dahil olabilir</td></tr>
   <tr><td>Daha önce Manifestle Plus sahibi olup olmadığın</td><td>Yolculuğunla birlikte geri gelmesi için özel yolculuk yedeğinde tutulur. Ödeme bilgisi içermez; neleri kullanabileceğine bu kayıt değil, mağaza karar verir. Şu anki Plus durumun (ücretsiz, aktif veya süresi dolmuş) cihazında mağazadan okunur ve hesabınla birlikte saklanmaz; Luna sohbet istekleri yalnızca Luna’nın Hafızası’nın kullanılıp kullanılmayacağını bildirir (3. bölüm). 1.2’den önceki sürümler bu durumu ve giriş sağlayıcını profiline de kopyalar; kabul edilmiş Ortak Manifest arkadaşlarının uygulamaları onları orada okuyabilir. 1.2 bunu durdurur ve ikisini de profilin bir sonraki eşitlemesinde kaldırır</td></tr>
-  <tr><td>Luna’nın görünümü: görünümü ve üzerindeki parçalar</td><td>Luna’nı kabul edilmiş Ortak Manifest arkadaşlarına göstermek. Profilinde saklanır. Luna’nın ruh hali, Yıldız Tozu’n, dileklerin ve üzerinde olmayan parçalar asla buna dahil değildir (5. bölüm)</td></tr>
-  <tr><td>Sevme: her arkadaşının Luna’sını en son sevdiğin gün</td><td>O arkadaşının, Luna’sını o gün sevdiğini görmesini sağlamak. Arkadaşlığınız sona erdiğinde silinir (5. bölüm)</td></tr>
+  <tr><td>Luna’nın görünümü (<em>yalnızca iOS</em>): görünümü, gösterdiği evre görünümü, üzerindeki parçalar ve evresi ya da görünümüyle gelen hatıra ve süslerden hangilerini çıkardığın</td><td>Luna’nı kabul edilmiş Ortak Manifest arkadaşlarına göstermek. Profilinde saklanır. Luna’nın ruh hali, Yıldız Tozu’n, biriktirdiğin parça ve sahip olduğu diğer parçalar asla buna dahil değildir (5. bölüm)</td></tr>
+  <tr><td>Sevme (<em>yalnızca iOS</em>): her arkadaşının Luna’sını en son sevdiğin gün</td><td>O arkadaşının, Luna’sını o gün sevdiğini görmesini sağlamak. Arkadaşlığınız sona erdiğinde silinir (5. bölüm)</td></tr>
+  <tr><td>Luna’nın gardırobu (<em>yalnızca iOS</em>): başladığı gün, buluşmanın yanında bir ritüel yaptığın günler, Luna’nın ücretsiz veya Yıldız Tozu ile sahip olduğu parçalar (her biri için ödenen Yıldız Tozu ile; hediyeler ve Luna’nın sakladığı Plus parçaları ücretsiz olarak kaydedilir), üzerinde olanlar, çıkardığın hatıra ve süsler, biriktirdiğin parça (Bunun İçin Biriktir) ve kıyafetin ve bu seçimin en son ne zaman değiştiği</td><td>Luna’nın gardırobunu cihazlar arasında aynı tutmak. Yıldız Tozu bakiyen bu günlerden ve parçalardan hesaplanır ve saklanmaz. Hangi parçaların App Store’dan satın alındığı veya Plus tarafından Luna’ya yalnızca ödünç verildiği bu kopyanın parçası değildir: bunları cihazında App Store onaylar. Luna’nın üzerinde olanlar, böyle bir parça dahil, bu kopyanın parçasıdır</td></tr>
+  <tr><td>Luna’nın mektupları (<em>yalnızca iOS</em>): açtığın her mektup için hangi mektup olduğu, mühürlendiği ve açıldığı günler, ne zaman açtığın, yazıldığı buluşmanın ruh hâli ve burç, ve Luna’nın Hafızası’ndan yazdığı bir mektubun sözleri</td><td>Mektuplarını cihazlar arasında tutmak. Uygulamayı ilk açtığında verdiğin cevap bu kopyanın parçası değildir</td></tr>
+  <tr><td>Satın aldığın okumalar (<em>yalnızca iOS</em>): her Doğum Gökyüzün, Önündeki Yıl, İki Gökyüzü Bir Arada ve tek Rüya Örgüsü okuması; neyden yazıldığıyla birlikte (gezegen burçları, İki Gökyüzü Bir Arada için iki kişininki; ya da burç ve aylar; seçtiğin odak; diğer kişinin senin için kim olduğu ve onun için girdiğin ilk ad; ya da hangi okunan rüyaları kullandığı), dili ve Doğum Gökyüzün için kaç kez daha yazılabileceği</td><td>Okumalarını tekrar ödemeden her cihazda yeniden açmak. Özeldir, Ortak Manifest arkadaşlarına hiçbir zaman gösterilmez. Her birini silebilirsin</td></tr>
+  <tr><td>Okuma bakiyen (<em>yalnızca iOS</em>): Doğum Gökyüzün’ün açık olup olmadığı, her türden kaç okuman kaldığı ve kullanılmadığı sürece bu ayın Plus okuması ile ne zaman sona erdiği</td><td>Hâlâ kullanabileceklerini göstermek. Yalnızca sunucumuz tarafından, Apple’ın satın alma kaydını kontrol ettikten sonra yazılır (7. bölüm)</td></tr>
+  <tr><td>Haftalık Aynalar (<em>yalnızca iOS</em>): her Aynanın haftası, yazıldığı buluşmaların günleri ve ruh hâlleri, hangi okunan rüyaları kullandığı, dili ve Luna’nın sözleri; ve yazılan her Ayna için yalnızca sunucuda duran küçük bir kayıt (hangi hafta, kaç kez yeniden yazıldığı, neyden yazıldığının tek yönlü bir kodu ve ne zaman)</td><td>Aynalarını hesabında tutmak. Her birini silebilirsin. Yalnızca sunucuda duran kayıt, silinen bir Ayna silinmiş kalsın diye bir Aynayı sildiğinde kalır ve hesabını sildiğinde kaldırılır</td></tr>
+  <tr><td>Rüya Örgüsü (<em>yalnızca iOS</em>): en son Rüya Örgün, hangi okunan rüyalardan yapıldığı ve dili</td><td>Yeniden yazdırmadan her cihazda tekrar açmak. Yapıldığı rüyalardan birini silmek onu da siler (bu olmazsa artık gösterilmez). Satın aldığın tek bir Rüya Örgüsü ayrıca okumalarınla birlikte tutulur</td></tr>
   <tr><td>Bildirim jetonu</td><td>Ortak Manifest ve hatırlatıcı bildirimlerini iletmek</td></tr>
   <tr><td>Ortak Manifest içeriği: paylaşılan yolculuklar, tarih aralıkları, oradaki günlük girişlerin ve notların</td><td>Paylaştığın arkadaşına ortak yolculuğu göstermek. Oluşturan kişi yolculuğu sonlandırdığında veya arkadaşlığınız sona erdiğinde ikiniz için de silinir (5. bölüm)</td></tr>
   <tr><td>Arkadaşların: gönderdiğin veya aldığın davetler, arkadaşlıkların ve engellediğin kişiler, her engellenen kişi için gösterilen adla birlikte</td><td>Ortak Manifest’i çalıştırmak ve bir engeli yerinde tutmak. Manifestle telefonundaki kişileri asla okumaz</td></tr>
@@ -243,9 +316,10 @@ Play Billing tarafından belirlenir. Plus ile ilgili sakladığımız hiçbir ka
 yolculuk başlığın, günlük girişlerin ve notların — paylaştığın kişiye görünür. Ortak bir
 yolculuğa, o kişinin okumasını istemeyeceğin hiçbir şeyi yazma.</p>
 <p>Doğum tarihinden çıkarılan burç, kabul edilmiş Ortak Manifest arkadaşlarına görünür. Doğum tarihin görünmez.</p>
-<p><strong>Luna’n ve sevme.</strong> Kabul edilmiş Ortak Manifest arkadaşların Luna’nın nasıl
-göründüğünü görür: görünümünü ve üzerindeki parçaları. Ruh halini, Yıldız Tozu’nu, dileklerini ya da
-sende olup Luna’nın üzerinde olmayan parçaları görmezler. Günde bir kez bir arkadaşının Luna’sını
+<p><strong>Luna’n ve sevme</strong> (<em>yalnızca iOS</em>). Kabul edilmiş Ortak Manifest
+arkadaşların Luna’nın nasıl göründüğünü görür: görünümünü, gösterdiği evre görünümünü, üzerindeki
+parçaları ve evresi ya da görünümüyle gelen hatıra ve süslerden hangilerini çıkardığını. Ruh halini,
+Yıldız Tozu’nu, biriktirdiğin parçayı ya da Luna’nın sahip olduğu diğer parçaları görmezler. Günde bir kez bir arkadaşının Luna’sını
 sevebilirsin. Yalnızca her birinizin diğerinin Luna’sını en son hangi gün sevdiğini saklarız; böylece
 diğer kişi bunu görebilir. Sayı tutulmaz ve bildirim gönderilmez. Bu kayıt arkadaşlığınız sona
 erdiğinde silinir.</p>
@@ -300,7 +374,9 @@ yeni olayları durdurur; daha önce gönderilmiş olayları geri çağırmaz. Tu
 doğrudan Meta veya TikTok’a başvurabilirsin.</p>
 <p>iOS’ta izlemeye izin versen de vermesen de uygulama, gizliliği koruyan bir ilişkilendirme sistemi
 olan Apple SKAdNetwork’ü de günceller: Apple, bir reklamın yüklemeye yol açtığını ve kaba bir satın
-alma değerini reklam ağına seni veya cihazını tanımlamadan bildirir.</p>
+alma değerini reklam ağına seni veya cihazını tanımlamadan bildirir. Yine iOS’ta, izleme izni
+gerekmeden uygulama, 7. bölümde anlatıldığı gibi RevenueCat’e bir Apple Ads ilişkilendirme belirteci
+iletir.</p>
 <ul>
   <li>Kişisel verileri kiralamayız veya para karşılığında satmayız.</li>
   <li>Özel yazılarını reklam ya da profilleme için kullanmayız.</li>
@@ -315,7 +391,11 @@ alma değerini reklam ağına seni veya cihazını tanımlamadan bildirir.</p>
       <ul>
         <li><strong>iOS:</strong> Uygulama çöktüğünde bir çökme raporu gönderir: kodun neresinde
             olduğu, uygulama sürümü, cihaz modeli ve iOS sürümü, bir de Crashlytics’in o kurulum
-            için ürettiği bir tanımlayıcı.</li>
+            için ürettiği bir tanımlayıcı. 1.3 sürümünden itibaren uygulama Firebase App Check
+            güvenlik belirtecini alamadığında veya Firebase bir misafir oturumu başlatmayı
+            reddettiğinde, aynı uygulama ve cihaz bilgileriyle ve yalnızca hatanın türü ve koduyla
+            (ve ona yol açan hatanınkilerle) bir hata raporu da gönderir; aynı hata için her uygulama
+            açılışında en fazla bir kez.</li>
         <li><strong>Android:</strong> Uygulama çöktüğünde ya da toparlayabildiği bir hataya
             düştüğünde bir tanılama raporu gönderir: kodun neresinde olduğu, kısa bir hata türü ve
             durum kodu, uygulama sürümü ve derleme türü, cihaz modeli ve Android sürümü, bir de
@@ -324,14 +404,20 @@ alma değerini reklam ağına seni veya cihazını tanımlamadan bildirir.</p>
       İkisi de Crashlytics’in uygulamanın ne sıklıkla çökmeden çalıştığını ölçmek için kullandığı
       temel oturum bilgilerini gönderir. Hiçbiri manifestlerini, mesajlarını, buluşmalarını,
       rüyalarını, doğum tarihini, adını, e-postanı ya da hesap kimliğini göndermez.</li>
-  <li><strong>OpenAI API</strong> — 3. bölümde anlatıldığı gibi Luna’nın cevaplarının üretilmesi
-      ve Luna’nın Hafızasının güncellenmesi.</li>
+  <li><strong>OpenAI API</strong> — 3. bölümde anlatıldığı gibi Luna’nın cevaplarının, okumalarının,
+      mektuplarının, Rüya Örgüsü’nün ve Haftalık Ayna’nın üretilmesi ve Luna’nın Hafızasının
+      güncellenmesi.</li>
   <li><strong>RevenueCat</strong> — satın alma analitiği. Satın alımlarına ve aboneliklerine ait App
       Store veya Google Play kayıtlarını (ürün, fiyat, para birimi, mağaza ülkesi, işlem tarihleri ve
       tanımlayıcıları) anonim bir RevenueCat müşteri kimliğiyle alır. Manifestle Plus’ın yoksa,
       Manifestle Plus ekranı sana her gösterildiğinde ekranın uygulamanın neresinde ve ne zaman
       açıldığını, hangi Plus planlarını gösterdiğini de aynı kimlik ve o uygulama oturumuna ait
-      rastgele bir kimlikle alır. Manifestle hesap kimliğini, adını veya e-postanı almaz.
+      rastgele bir kimlikle alır. Manifestle hesap kimliğini, adını veya e-postanı almaz; ancak
+      satın aldığın bir okumanın Apple kaydı, aşağıda Apple başlığında anlatılan hesap kodunu taşır.
+      iPhone’da uygulama RevenueCat’e aynı kimlikle bir Apple ilişkilendirme belirteci de gönderir
+      (izleme izni gerekmez). RevenueCat bunu, yüklemeye bir Apple Ads reklamının yol açıp açmadığını
+      ve açtıysa hangi kampanya, reklam grubu ve anahtar kelimenin yol açtığını Apple’dan öğrenmek için
+      kullanır; böylece hangi reklamların denemelere ve satın alımlara yol açtığını görebiliriz.
       Satın alma ve hak yetkisi App Store ve Google Play’de kalır.</li>
   <li><strong>Meta Platforms</strong> (Meta SDK) ve <strong>TikTok</strong> (TikTok Business SDK)
       — <a href="#advertising">6. bölümde</a> anlatıldığı gibi, yalnızca iznin varsa reklam ölçümü.</li>
@@ -339,10 +425,14 @@ alma değerini reklam ağına seni veya cihazını tanımlamadan bildirir.</p>
       alımları; yalnızca iOS. Bir okuma satın aldığında ve Manifestle Plus ile her ay gelen okuma
       için uygulama, o satın almanın Apple tarafından imzalanmış kaydını sunucumuza gönderir;
       sunucumuz Apple’ın imzasını doğrular ve bir satın alma kaydı tutar: satın alma tanımlayıcısının
-      tek yönlü bir özeti, hangi okumanın ödendiği, hangi Manifestle hesabına gittiği ve ne zaman. Bu
-      kayıt her satın almanın okumasını yalnızca bir kez vermesini ve iadelerin işlenmesini sağlar;
-      hesabını silersen kayıt, hesabınla bağlantısı kaldırılarak tutulur. Hiçbir zaman Plus erişimi
-      vermek için kullanılmaz.
+      tek yönlü bir özeti, hangi okumanın ödendiği, hangi Manifestle hesabına gittiği ve ne zaman
+      (Doğum Gökyüzün için ayrıca kaç kez yazıldığı). Bu kayıt her satın almanın okumasını yalnızca bir
+      kez vermesini sağlar ve uygulama bize bir okumanın iade edildiğini bildirdiğinde kullanılmamış o
+      okumayı geri almamıza olanak tanır; hesabını silersen kayıt, hesabınla bağlantısı kaldırılarak
+      tutulur. Hiçbir zaman Plus erişimi vermek için kullanılmaz. Bir okuma satın aldığında uygulama
+      ayrıca Apple’a Manifestle hesap kimliğinden hesaplanan sabit bir kod verir (kimliğin kendisini
+      değil); böylece o satın almanın Apple kaydı bu kodu taşır. Sunucumuz bu kodu bir okumanın onu
+      satın alan hesaba gittiğini kontrol etmek için kullanır.
       Manifestle Plus ücretsiz denemen ücretli plana geçmeden bittiyse, uygulama sana indirimli bir
       ilk yıl sunabilir. Yalnızca teklifi satın almak için dokunduğunda uygulama, denemene ait Apple
       tarafından imzalanmış kaydı sunucumuza gönderir; sunucumuz da uygunluğunu doğrulamak için
@@ -390,8 +480,11 @@ anlamına gelmez ve kanunun gerektirdiği sözleşmesel ya da düzenleyici güve
 siler: buluttaki manifestlerin ve konuşmaların, günlük buluşmaların, Rüya Günlüğü’ndeki rüyaların ve Luna’nın onlar
 için yaptığı yorumlar, Luna profil durumun, doğum tarihin ve burcun, kullanıcı adı kaydın,
 avatarın, kişiliğin, arkadaş davetlerin ve arkadaşlıkların, ortak yolculuklardaki girişlerin,
-bildirim jetonların, bağlı hesabına ait günlük hak kullanım işaretlerin, Luna sohbet kayıtların ve
-Luna’nın Hafızası.
+bildirim jetonların, bağlı hesabına ait günlük hak kullanım işaretlerin, varsa ücretsiz misafir
+okumasının kaydı ve Luna’nın Hafızası ile Luna’nın hatırlamasını istediğin notlar dahil Luna sohbet
+kayıtların. iOS’ta ayrıca Luna’nın görünümünü ve gardırobunu, mektuplarını, Haftalık Aynalarını ve
+yalnızca sunucuda duran kayıtlarını, Rüya Örgünü, satın aldığın okumaları ve okuma bakiyeni de siler;
+kullanmadığın okumalar kaybolur.
 Silme işlemi tamamlandığında kalıcıdır; geri alma süresi veya yolculuğunun arşiv kopyası yoktur.</p>
 <p>Ayrıca uygulamanın o cihazda senin hakkında tuttuğu her şeyi temizler — manifestlerin ve konuşmaların,
 buluşmaların, rüyaların ve yorumları, Luna’nın senin için hazırladığı burç yorumları ve Ay Işığı mesajları,
@@ -422,6 +515,14 @@ yüklenmez ve uygulamayı sildiğinde kaldırılır.</p>
 <p>Hangi Plus özelliğini önce göstereceğini seçmek için uygulama, son 14 gün içinde burç yorumu açtığın
 günleri de saklar. Bunlar yalnızca tarihtir; burcunu ya da yorumu içermez ve çıkış yaptığında veya
 hesabını sildiğinde silinir.</p>
+<p>Ayrıca (çoğunlukla güne göre gruplanmış) anonim toplamlar da tutarız; örneğin kaç telefonun kurulum
+adımına ulaştığı, Luna’nın gardırobunu açtığı ya da gardırop oylamasında bir görünüm seçtiği gibi. Bu
+sayımlarda hesap kimliği, cihaz kimliği veya kişisel bilgi yer almaz. Her telefonu yalnızca bir kez
+saymak için, çıkış yaptığında veya hesabını sildiğinde telefonunda basit bir ‘sayıldı’ işareti kalır
+ve uygulamayı sildiğinde kaldırılır.</p>
+<p>iOS’ta <em>Ayarlar → Sesler ve Titreşimler → Titreşimler</em> bölümündeki seçimin yalnızca
+cihazda tutulur. Çıkış yaptığında veya hesabını sildiğinde kalır ve uygulamayı sildiğinde
+kaldırılır.</p>
 <p>Hesap silme başladığında, hesap kimliğiyle ilişkili, silme durumu ve zaman bilgileri içeren,
 yazdıklarını içermeyen küçük bir güvenlik kaydı oluştururuz. Bu kayıt, mevcut oturumlardan gelen
 yazma işlemlerini ve devam eden isteklerin silinen verileri yeniden oluşturmasını engeller.
@@ -436,7 +537,8 @@ senin yaptığın bilgisi dahil — hesabın silindikten sonra da saklanır; kö
 harekete geçebilmek ve geçtiğimizi gösterebilmek için buna ihtiyacımız var. Ortak içerik
 bildirildiyse o ortak yolculuğun ve girişlerinin bir kopyası da aynı nedenle bildirimle birlikte
 saklanır. Hesabını silmek arkadaşlıklarını da sona erdirir; bu yüzden katıldığın her ortak yolculuk,
-5. bölümde açıklandığı gibi diğer üye için de silinir.</p>
+5. bölümde açıklandığı gibi diğer üye için de silinir. iOS’ta satın aldığın her okumanın satın alma
+kaydı da, 7. bölümde Apple başlığında anlatıldığı gibi, hesabınla bağlantısı kaldırılarak tutulur.</p>
 <p><strong>Aboneliğini ayrıca iptal et.</strong> Manifestle hesabını veya uygulamayı silmek aktif aboneliğini iptal etmez; mağazadan iptal edene kadar ücretlendirme sürer. Hesabını silmeden önce, satın alımı yaptığın mağaza hesabıyla <a href="https://apps.apple.com/account/subscriptions/">App Store aboneliklerinden</a> veya <a href="https://play.google.com/store/account/subscriptions">Google Play aboneliklerinden</a> iptal et. Hesap silme konusunda yardım için aşağıdaki iletişim adresini kullanabilirsin.</p>
 <p>Yalnızca uygulamayı silmek, bulut hesabının veya verilerinin silinmesini talep etmez.
 Manifestle Hesabını Sil’i kullan ya da
