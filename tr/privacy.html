@@ -427,8 +427,10 @@ iletir.</p>
       sunucumuz Apple’ın imzasını doğrular ve bir satın alma kaydı tutar: satın alma tanımlayıcısının
       tek yönlü bir özeti, hangi okumanın ödendiği, hangi Manifestle hesabına gittiği ve ne zaman
       (Doğum Gökyüzün için ayrıca kaç kez yazıldığı). Bu kayıt her satın almanın okumasını yalnızca bir
-      kez vermesini sağlar ve uygulama bize bir okumanın iade edildiğini bildirdiğinde kullanılmamış o
-      okumayı geri almamıza olanak tanır; hesabını silersen kayıt, hesabınla bağlantısı kaldırılarak
+      kez vermesini sağlar ve Apple bize bir okumanın ya da bir Plus ödemesinin iade edildiğini
+      bildirdiğinde kullanılmamış okumayı geri almamıza olanak tanır (Apple satın alma bildirimlerini
+      RevenueCat üzerinden sunucumuza gönderir ya da uygulama bunları bize iletir; her birini doğrularız
+      ve iade olmayan bildirimlerden hiçbir şey saklamayız); hesabını silersen kayıt, hesabınla bağlantısı kaldırılarak
       tutulur. Hiçbir zaman Plus erişimi vermek için kullanılmaz. Bir okuma satın aldığında uygulama
       ayrıca Apple’a Manifestle hesap kimliğinden hesaplanan sabit bir kod verir (kimliğin kendisini
       değil); böylece o satın almanın Apple kaydı bu kodu taşır. Sunucumuz bu kodu bir okumanın onu
