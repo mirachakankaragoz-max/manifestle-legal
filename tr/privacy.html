@@ -336,7 +336,23 @@ alma değerini reklam ağına seni veya cihazını tanımlamadan bildirir.</p>
   <li><strong>Meta Platforms</strong> (Meta SDK) ve <strong>TikTok</strong> (TikTok Business SDK)
       — <a href="#advertising">6. bölümde</a> anlatıldığı gibi, yalnızca iznin varsa reklam ölçümü.</li>
   <li><strong>Apple</strong> — Apple ile Giriş Yap, bildirim iletimi ve App Store satın
-      alımları; yalnızca iOS.</li>
+      alımları; yalnızca iOS. Bir okuma satın aldığında ve Manifestle Plus ile her ay gelen okuma
+      için uygulama, o satın almanın Apple tarafından imzalanmış kaydını sunucumuza gönderir;
+      sunucumuz Apple’ın imzasını doğrular ve bir satın alma kaydı tutar: satın alma tanımlayıcısının
+      tek yönlü bir özeti, hangi okumanın ödendiği, hangi Manifestle hesabına gittiği ve ne zaman. Bu
+      kayıt her satın almanın okumasını yalnızca bir kez vermesini ve iadelerin işlenmesini sağlar;
+      hesabını silersen kayıt, hesabınla bağlantısı kaldırılarak tutulur. Hiçbir zaman Plus erişimi
+      vermek için kullanılmaz.
+      Manifestle Plus ücretsiz denemen ücretli plana geçmeden bittiyse, uygulama sana indirimli bir
+      ilk yıl sunabilir. Yalnızca teklifi satın almak için dokunduğunda uygulama, denemene ait Apple
+      tarafından imzalanmış kaydı sunucumuza gönderir; sunucumuz da uygunluğunu doğrulamak için
+      Apple’dan güncel abonelik durumunu sorar. Bu durumu saklamayız ve bu kontrol hiçbir zaman Plus
+      erişimi vermek için kullanılmaz. Tekrarlanan istekleri sınırlamak için yalnızca abonelik
+      tanımlayıcısının tek yönlü bir özetini, bir sayacı ve süre penceresinin zaman bilgisini tutarız.
+      Bu kayıt Manifestle hesabınla ilişkilendirilmez (bu nedenle hesabını silmen onu erken
+      kaldırmaz). İki saat sonra sona erecek şekilde ayarlanır ve ardından Firestore tarafından
+      otomatik olarak kaldırılır; kaldırma eşzamansızdır, genellikle süre dolduktan sonraki 24 saat
+      içinde gerçekleşir ve tam bir saatte silineceğine dair garanti değildir.</li>
   <li><strong>Google Play</strong> — <em>yalnızca Android</em>. Uygulamanın dağıtımı ve Manifestle
       Plus ve kalıcı görünüm satın alımlarının işlenmesi. Google Play uygulamaya ürün, satın
       alım ve hak bilgilerini sağlar; ödeme kartı bilgilerin Google tarafından işlenir ve bize hiç ulaşmaz.

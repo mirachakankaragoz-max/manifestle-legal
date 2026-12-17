@@ -333,7 +333,21 @@ gives a coarse purchase value, without identifying you or your device.</p>
       SDK) — advertising measurement, only with your permission, as described in
       <a href="#advertising">section 6</a>.</li>
   <li><strong>Apple</strong> — Sign in with Apple, push notification delivery, and App Store
-      purchases on iOS.</li>
+      purchases on iOS. When you buy a reading, and for the reading that comes with Manifestle Plus
+      each month, the app sends Apple’s signed record of that purchase to our server, which checks
+      Apple’s signature and keeps a purchase record: a one-way hash of the purchase identifier, which
+      reading it paid for, which Manifestle account it went to, and when. This record makes sure each
+      purchase gives its reading once and that refunds are handled; if you delete your account, it is
+      kept without your account linked to it. It is never used to grant Plus.
+      If your Manifestle Plus free trial ended without a paid plan, the app can offer you a discounted
+      first year. Only when you tap to buy it, the app sends Apple’s signed record of your trial to our
+      server, which asks Apple for your current subscription status to confirm you qualify. We do not
+      save that status, and it is never used to grant Plus. To limit repeated requests, we keep only a
+      one-way hash of the subscription identifier, a count, and the window timestamp. This record is
+      not tied to your Manifestle account (so deleting your account does not remove it early). It is
+      set to expire after two hours, and Firestore removes it automatically afterwards; removal is
+      asynchronous, usually within 24 hours after expiry, and is not a promise of deletion at an exact
+      time.</li>
   <li><strong>Google Play</strong> — <em>Android only</em>. Distribution of the app and processing of
       Manifestle Plus and permanent appearance purchases. Google Play provides product,
       purchase, and entitlement information to the app; payment-card details are handled by
