@@ -63,7 +63,7 @@ data described in this policy. You can contact the controller at
       interpretation, and Moonlight allowances.</strong> These usage markers contain no text
       you wrote and no horoscope, dream interpretation, or Moonlight message Luna generated. They prevent today’s
       allowances from being restored by signing out, reinstalling, or signing in elsewhere.</li>
-  <li><strong>The Dream Journal needs an account.</strong> On iOS, a guest can first have one dream
+  <li><strong>The Dream Journal needs an account.</strong> A guest can first have one dream
       read for free. Saved dreams are backed up privately with your linked journey. With AI permission, its text is sent to OpenAI when you ask Luna to read it
       or send a follow-up in its saved reading conversation; the latter also includes the saved interpretation.</li>
   <li><strong>Moonlight needs an account too, and sends nothing you have written.</strong>
@@ -89,9 +89,9 @@ stores your journey locally rather than syncing it to a linked account:</p>
   <li>Your Luna companion progress, appearance choices, reminder time, appearance and language
       preferences.</li>
   <li>The birth date and zodiac sign you choose when you first open the app.</li>
-  <li>On iOS, the dream you had read for free as a guest and Luna’s reading of it, kept like a dream
+  <li>The dream you had read for free as a guest and Luna’s reading of it, kept like a dream
       in your journal.</li>
-  <li>On iOS, the answer you pick when you first open the app about what you most want to grow
+  <li>The answer you pick when you first open the app about what you most want to grow
       (such as love, calm or confidence). It is not part of your cloud backup, but a reading you
       buy can be written from it (section 3).</li>
   <li>While you remain a guest, how much of today’s free allowance you have used — the messages
@@ -103,8 +103,8 @@ stores your journey locally rather than syncing it to a linked account:</p>
 With your AI permission, the selected conversation data goes to our server and OpenAI as
 described in section 3. Firebase anonymous authentication, App Check, and server request/abuse
 records also operate for guest AI requests. The Dream Journal and Moonlight require a linked
-account. On Android, the Crystal Ball does too. On iOS, a guest can have one daily Crystal Ball
-horoscope and one dream read for free. To give each only once, our server records, under the
+account, and so does the Crystal Ball after a guest’s free horoscope. A guest can have one daily
+Crystal Ball horoscope and one dream read for free. To give each only once, our server records, under the
 guest’s anonymous account identifier, which free reading was given and when. This record holds no
 text, has no automatic expiry, stays with the account if you link it, and is removed when that
 account is deleted.</p>
@@ -140,7 +140,7 @@ any time in <em>Settings → Luna’s AI Replies</em>. The app stops new AI requ
   <li>An excerpt of that conversation’s manifest intention. An unrelated manifest intention is not added to a reading follow-up.</li>
   <li>Up to the last 10 messages of that conversation, with per-message length limits.</li>
   <li>For a linked account with active Manifestle Plus, Luna’s compact memory from earlier
-      conversations, if one exists, and on iOS any notes you asked Luna to always remember.</li>
+      conversations, if one exists, and any notes you asked Luna to always remember.</li>
   <li>Your app language and the Luna persona you chose.</li>
 </ul>
 <p><strong>Luna Memory.</strong> For a linked account with active Manifestle Plus, our server may
@@ -148,11 +148,11 @@ periodically ask OpenAI to update a compact memory using the recent conversation
 useful details such as preferences, important people, goals, routines, and milestones. We instruct
 the model not to infer or retain sensitive traits, credentials, precise location, financial details,
 diagnoses, or transient moods. The resulting memory is stored privately in Firebase under your
-account, is used only while Plus is active (in future Luna chats and, on iOS, in Luna’s letters and
+account, is used only while Plus is active (in future Luna chats and in Luna’s letters and
 the Weekly Mirror described below), and is never visible to Shared
 Manifest friends. If Plus expires, the memory is paused but remains available for you to view or
 clear in <em>Settings → Luna’s Memory</em>. Reading follow-up chats can use existing eligible memory, but do not update it from that reading or conversation.</p>
-<p><strong>Notes for Luna to always remember</strong> (<em>iOS only</em>). With active Plus on a
+<p><strong>Notes for Luna to always remember.</strong> With active Plus on a
 linked account, you can write up to 5 short notes in your own words for Luna to always remember.
 Our server checks each note, without OpenAI, and does not save one that reads as a crisis. The
 notes are stored privately with Luna Memory and are sent to OpenAI with it when Luna replies to you,
@@ -178,8 +178,8 @@ Nothing you have written is included — no manifest, message, check-in, or drea
 Crystal Ball horoscope, not even your zodiac sign. The message Luna writes back is kept
 locally for that day and in a temporary server retry/recovery record described below; it is not
 synced as part of your journey backup.</p>
-<p>The features in the next four paragraphs are on iOS only. Each needs a linked account and is
-written the same way, under the same permission.</p>
+<p>Each feature in the next four paragraphs needs a linked account and is written the same way,
+under the same permission.</p>
 <p><strong>Luna’s letters.</strong> From Luna’s third letter on, for a Plus member, Luna can write
 the letter from Luna Memory, your notes for her to remember, and the mood of your latest check-in
 on each of your last seven check-in days (one mood word each, without dates). Your check-in notes are never sent. The words
@@ -261,8 +261,8 @@ reliably detect every risk, monitor emergencies, or contact emergency services f
 <h2>4. Data stored in the cloud when you link an account</h2>
 <p>Linking an account is optional: iOS offers Sign in with Apple or Google, and Android offers
 Google sign-in. A linked account is required for Shared Manifest (the social feature), the Dream
-Journal, Moonlight, the Crystal Ball (on iOS, after a guest’s one free daily horoscope), Luna
-Memory, cloud backup/restore and, on iOS, Luna’s letters written from Memory, Dream Thread, the
+Journal, Moonlight, the Crystal Ball (after a guest’s one free daily horoscope), Luna
+Memory, cloud backup/restore, Luna’s letters written from Memory, Dream Thread, the
 Weekly Mirror and readings you buy. When you link an
 account, we store the following under your account identifier:</p>
 
@@ -274,21 +274,21 @@ account, we store the following under your account identifier:</p>
   <tr><td>Saved reading conversations: the source dream or horoscope, its interpretation and metadata, and follow-up messages</td><td>Restore the same private conversation and its original context across devices. These are not shared with Shared Manifest friends</td></tr>
   <tr><td>Luna profile: stage, bond, milestones, appearance, reminder time, appearance and language preferences</td><td>Keep Luna the same across devices</td></tr>
   <tr><td>Luna Memory: a compact set of useful details from your Luna conversations</td><td>Give linked Plus accounts continuity across conversations. It is private, can be viewed or cleared in Settings, and is sent to OpenAI only for the Luna chat, letter, Weekly Mirror and memory-update processing described in section 3</td></tr>
-  <tr><td>Notes for Luna to always remember (<em>iOS only</em>): up to 5 short notes in your own words</td><td>Kept privately with Luna Memory and sent to OpenAI only as described in section 3. Removed when you remove them, clear Luna’s Memory or delete your account. A small server-only count of how often you changed them recently, used to limit changes, stays until you delete your account</td></tr>
+  <tr><td>Notes for Luna to always remember: up to 5 short notes in your own words</td><td>Kept privately with Luna Memory and sent to OpenAI only as described in section 3. Removed when you remove them, clear Luna’s Memory or delete your account. A small server-only count of how often you changed them recently, used to limit changes, stays until you delete your account</td></tr>
   <tr><td>Your birth date</td><td>When you link an account, it is stored with your private journey so it can be restored on another device. It is not shown to Shared Manifest friends or automatically added from your profile to OpenAI requests. The planet signs sent for a reading you buy can show roughly when you were born, and personal details included in the content described in section 3 can still be processed.</td></tr>
-  <tr><td>Your zodiac sign</td><td>The sign derived from your birth date. Accepted Shared Manifest friends can see it beside your avatar. It is sent to OpenAI when generating a Crystal Ball horoscope and in follow-up chats about that saved horoscope, and on iOS it can be the sign sent for Your Year Ahead and is used by our server to work out the coming week’s sky for the Weekly Mirror (section 3). Your sign can also appear in writing or eligible Luna Memory you share. Other requests do not automatically add the zodiac field from your profile.</td></tr>
+  <tr><td>Your zodiac sign</td><td>The sign derived from your birth date. Accepted Shared Manifest friends can see it beside your avatar. It is sent to OpenAI when generating a Crystal Ball horoscope and in follow-up chats about that saved horoscope, and it can be the sign sent for Your Year Ahead and is used by our server to work out the coming week’s sky for the Weekly Mirror (section 3). Your sign can also appear in writing or eligible Luna Memory you share. Other requests do not automatically add the zodiac field from your profile.</td></tr>
   <tr><td>The calendar day and which Crystal Ball, dream-interpretation, and Moonlight allowances you have used that day</td><td>Keep a linked account’s remaining allowances consistent after signing out, reinstalling, or signing in on another device. These private markers contain no manifest, message, dream, horoscope, dream interpretation, or Moonlight message and are never shown to friends</td></tr>
   <tr><td>Sign-in identity: your account identifier, the sign-in provider, and the email address and name your Apple or Google account gives us</td><td>Sign you in and keep your account recoverable. Firebase Authentication holds the email address; it is never shown to friends. The name is saved on your profile and shown to accepted Shared Manifest friends only while you have no username</td></tr>
   <tr><td>Username, chosen avatar, chosen Luna persona</td><td>Identity for Shared Manifest and personalization of Luna. A username in a saved greeting can be included in AI chat history as explained in section 3</td></tr>
   <tr><td>Whether you have ever had Manifestle Plus</td><td>Kept in your private journey backup so it is restored with it. It contains no payment details, and the store, not this record, decides what you can use. Your current Plus status (free, active, or expired) is read from the store on your device and isn’t stored with your account; Luna chat requests only say whether to use Luna Memory (section 3). Versions before 1.2 also copy that status and your sign-in provider to your profile, where accepted Shared Manifest friends’ apps can read them; 1.2 stops this and removes both from your profile the next time it syncs</td></tr>
-  <tr><td>Your Luna’s look (<em>iOS only</em>): her skin, the stage look she shows, the pieces she is wearing, and which keepsakes and charms that come with her stage or skin you have taken off</td><td>Show your Luna to accepted Shared Manifest friends. Stored on your profile. Her mood, your Stardust, the piece you are saving for and the other pieces she owns are never part of it (section 5)</td></tr>
-  <tr><td>Petting (<em>iOS only</em>): the last day you petted each friend’s Luna</td><td>Let that friend see you petted their Luna that day. Deleted when your friendship ends (section 5)</td></tr>
-  <tr><td>Luna’s wardrobe (<em>iOS only</em>): the day it started, the days you did a ritual besides your check-in, the pieces she owns for free or for Stardust (with the Stardust paid for each; gifts and Plus pieces she keeps are recorded at no price), what she is wearing, the keepsakes and charms you have taken off, the piece you are saving for (Wish for This), and when the outfit and that choice last changed</td><td>Keep Luna’s wardrobe the same across devices. Your Stardust balance is worked out from these days and pieces and is not stored. Which pieces were bought in the App Store, or are only lent to her by Plus, is not part of this copy: the App Store confirms those on your device. What she is wearing is part of it, including such a piece</td></tr>
-  <tr><td>Luna’s letters (<em>iOS only</em>): for each letter you opened, which letter it was, the days it was sealed and opened, when you opened it, the check-in mood and zodiac sign it was written with, and the words of a letter Luna wrote from your Memory</td><td>Keep your letters across devices. The answer you gave when you first opened the app is not part of this copy</td></tr>
-  <tr><td>Readings you bought (<em>iOS only</em>): each Your Birth Sky, Your Year Ahead, Two Skies Together and single Dream Thread reading, with what it was written from (the planet signs, for Two Skies Together both people’s; or the sign and months; the focus you picked; who the other person is to you and the first name you entered for them; or which read dreams it used), its language, and for Your Birth Sky how many more times it can be written</td><td>Open your readings again on any device without paying again. Private, never shown to Shared Manifest friends. You can delete each one</td></tr>
-  <tr><td>Your readings balance (<em>iOS only</em>): whether Your Birth Sky is unlocked, how many readings you have left of each kind, and this month’s Plus reading while it is unused, with when it ends</td><td>Show what you can still use. Written only by our server after it checks Apple’s purchase record (section 7)</td></tr>
-  <tr><td>Weekly Mirrors (<em>iOS only</em>): each Mirror’s week, the days and moods of the check-ins it was written from, which read dreams it used, its language and Luna’s words; and a small server-only record of each Mirror written (which week, how many times it was rewritten, a one-way code of what it was written from, and when)</td><td>Keep your Mirrors on your account. You can delete each one. The server-only record stays when you delete a Mirror, so a deleted Mirror stays deleted, and is removed when you delete your account</td></tr>
-  <tr><td>Dream Thread (<em>iOS only</em>): your latest Dream Thread, which read dreams it was made from, and its language</td><td>Open it again on any device without writing it again. Deleting a dream it was made from also deletes it (if that fails, it is no longer shown). A single Dream Thread you bought is also kept with your readings</td></tr>
+  <tr><td>Your Luna’s look: her skin, the stage look she shows, the pieces she is wearing, and which keepsakes and charms that come with her stage or skin you have taken off</td><td>Show your Luna to accepted Shared Manifest friends. Stored on your profile. Her mood, your Stardust, the piece you are saving for and the other pieces she owns are never part of it (section 5)</td></tr>
+  <tr><td>Petting: the last day you petted each friend’s Luna</td><td>Let that friend see you petted their Luna that day. Deleted when your friendship ends (section 5)</td></tr>
+  <tr><td>Luna’s wardrobe: the day it started, the days you did a ritual besides your check-in, the pieces she owns for free or for Stardust (with the Stardust paid for each; gifts and Plus pieces she keeps are recorded at no price), what she is wearing, the keepsakes and charms you have taken off, the piece you are saving for (Wish for This), and when the outfit and that choice last changed</td><td>Keep Luna’s wardrobe the same across devices. Your Stardust balance is worked out from these days and pieces and is not stored. Which pieces were bought in the App Store or on Google Play, or are only lent to her by Plus, is not part of this copy: the store confirms those on your device. What she is wearing is part of it, including such a piece</td></tr>
+  <tr><td>Luna’s letters: for each letter you opened, which letter it was, the days it was sealed and opened, when you opened it, the check-in mood and zodiac sign it was written with, and the words of a letter Luna wrote from your Memory</td><td>Keep your letters across devices. The answer you gave when you first opened the app is not part of this copy</td></tr>
+  <tr><td>Readings you bought: each Your Birth Sky, Your Year Ahead, Two Skies Together and single Dream Thread reading, with what it was written from (the planet signs, for Two Skies Together both people’s; or the sign and months; the focus you picked; who the other person is to you and the first name you entered for them; or which read dreams it used), its language, and for Your Birth Sky how many more times it can be written</td><td>Open your readings again on any device without paying again. Private, never shown to Shared Manifest friends. You can delete each one</td></tr>
+  <tr><td>Your readings balance: whether Your Birth Sky is unlocked, how many readings you have left of each kind, and this month’s Plus reading while it is unused, with when it ends</td><td>Show what you can still use. Written only by our server after it checks Apple’s or Google Play’s purchase record (section 7)</td></tr>
+  <tr><td>Weekly Mirrors: each Mirror’s week, the days and moods of the check-ins it was written from, which read dreams it used, its language and Luna’s words; and a small server-only record of each Mirror written (which week, how many times it was rewritten, a one-way code of what it was written from, and when)</td><td>Keep your Mirrors on your account. You can delete each one. The server-only record stays when you delete a Mirror, so a deleted Mirror stays deleted, and is removed when you delete your account</td></tr>
+  <tr><td>Dream Thread: your latest Dream Thread, which read dreams it was made from, and its language</td><td>Open it again on any device without writing it again. Deleting a dream it was made from also deletes it (if that fails, it is no longer shown). A single Dream Thread you bought is also kept with your readings</td></tr>
   <tr><td>Notification token</td><td>Deliver Shared Manifest and reminder notifications</td></tr>
   <tr><td>Shared Manifest content: shared journeys, their date ranges, and your daily entries and notes in them</td><td>Show the shared journey to the friend you share it with. Deleted for both of you when its creator ends it or your friendship ends (section 5)</td></tr>
   <tr><td>Your friends: invitations you send or receive, your friendships, and the people you block, with the name shown for each blocked person</td><td>Run Shared Manifest and keep a block in place. Manifestle never reads your phone’s contacts</td></tr>
@@ -312,7 +312,7 @@ title, daily entries, and notes — is visible to the member you share it with. 
 in a shared journey that you would not want that person to read.</p>
 <p>The zodiac sign derived from your birth date is visible to accepted Shared Manifest friends.
 Your birth date is not.</p>
-<p><strong>Your Luna and petting</strong> (<em>iOS only</em>). Accepted Shared Manifest friends see
+<p><strong>Your Luna and petting.</strong> Accepted Shared Manifest friends see
 how your Luna looks: her skin, the stage look she shows, the pieces she is wearing, and which
 keepsakes and charms that come with her stage or skin you have taken off. They do not see her mood,
 your Stardust, the piece you are saving for, or the other pieces she owns. Once a day you can pet a friend’s Luna. We keep only the
@@ -404,8 +404,8 @@ described in section 7.</p>
       have Manifestle Plus, each time the Manifestle Plus screen is shown to you it also receives
       where in the app it opened, when, and which Plus plans it showed, with the same ID and a
       random ID for that app session. It does not receive your Manifestle account id, name, or
-      email, but Apple’s record of a reading you buy carries the account code described under
-      Apple below. On iPhone, the app also sends RevenueCat, with the same ID, an Apple attribution
+      email, but the store’s record of a purchase can carry the account code described under
+      Apple and Google Play below. On iPhone, the app also sends RevenueCat, with the same ID, an Apple attribution
       token (no tracking permission is needed). RevenueCat uses it to learn from Apple whether an
       Apple Ads ad led to the install and, if so, which campaign, ad group and keyword, so we can
       see which ads lead to trials and purchases. The App Store and Google Play remain the
@@ -436,10 +436,30 @@ described in section 7.</p>
       asynchronous, usually within 24 hours after expiry, and is not a promise of deletion at an exact
       time.</li>
   <li><strong>Google Play</strong> — <em>Android only</em>. Distribution of the app and processing of
-      Manifestle Plus and permanent appearance purchases. Google Play provides product,
-      purchase, and entitlement information to the app; payment-card details are handled by
-      Google and never reach us. Sign in with Google is
-      handled by Firebase Authentication, above.</li>
+      Manifestle Plus, permanent appearance, Luna’s wardrobe and reading purchases. Google Play
+      provides product, purchase, and entitlement information to the app; payment-card details are
+      handled by Google and never reach us. Sign in with Google is
+      handled by Firebase Authentication, above. When you buy something in the app, it also gives
+      Google Play a fixed code worked out from your Manifestle account identifier, or a guest’s
+      anonymous one (not the identifier itself), so Google Play’s record of that purchase carries it. When you buy a
+      reading, and for the reading that comes with Manifestle Plus each paid month, the app sends
+      Google Play’s purchase token to our server, which asks Google Play to confirm the purchase,
+      checks that code so the reading goes to the account that bought it, and keeps the same
+      purchase record described under Apple above. Our server also asks Google Play about your
+      Manifestle Plus subscription and keeps a server-only history of it: its purchase token, the
+      account code, the plan, its state, its start, renewal and end dates, whether it is a free trial
+      or discounted, its price and currency, and for each paid period its dates and whether it was
+      refunded or replaced, with a one-way hash of the order number. It uses this history to show
+      when your plan renews or ends and at what price, to count paid months for the monthly reading
+      and Luna’s Plus pieces, and to decide whether the app may show you a discounted Google Play
+      offer after your Manifestle Plus or free trial ended. Google Play sets that price and handles
+      the purchase. This history is never used to grant Plus. History linked to your account is deleted when you
+      delete your account. A subscription with no account code on it (one bought in an older version
+      of the app) is linked to your account the first time the app asks about it while you are signed
+      in; until then its history is not linked to any Manifestle account. If it is never linked, we
+      delete that history about 90 days after the subscription ends. Google Play tells our server when a purchase is refunded or a subscription changes;
+      we take back an unused reading only after Google Play’s own list of refunded purchases
+      confirms the refund, and we check that list once a day.</li>
 </ul>
 
 <h2>8. Legal bases and international processing</h2>
@@ -475,9 +495,9 @@ Luna’s interpretations of those dreams, Luna profile state, your birth date an
 username reservation, avatar, persona, friend invitations and friendships, your entries in shared
 journeys, your notification tokens, your linked-account daily allowance markers, the record of any
 free guest reading, and your Luna chat records, including Luna Memory and your notes for Luna to
-remember. On iOS it also deletes Luna’s look and wardrobe, her letters, your Weekly Mirrors and their
-server-only records, your Dream Thread, the readings you bought and your readings balance; readings
-you have not used are lost. Deletion is permanent once completed; there is no recovery period or archived copy of your journey.</p>
+remember. It also deletes Luna’s look and wardrobe, her letters, your Weekly Mirrors and their
+server-only records, your Dream Thread, the readings you bought, your readings balance and the
+server-only history of a Google Play subscription linked to your account; readings you have not used are lost. Deletion is permanent once completed; there is no recovery period or archived copy of your journey.</p>
 <p>It also clears everything the app holds about you on that device — your manifests and conversations,
 check-ins, dreams and their interpretations, the horoscopes and Moonlight messages Luna wrote for you, Luna
 progress, birth date and zodiac sign, avatar and persona, preferences, the app’s offline cache of
@@ -496,7 +516,7 @@ cannot be refilled by reinstalling or signing in elsewhere. Those account marker
 you wrote and nothing Luna said, are never shown to anyone, and are deleted with the account. We
 keep the device’s local same-day count after account deletion so deleting one account and making
 another on the same device cannot refill the day’s free allowance. If a birth-date answer previously indicated an age below 13, the device also retains that restriction across ordinary date edits and account deletion; it does not retain the rejected birth date for this purpose.</p>
-<p>On iOS, the device also keeps a few dates so that Plus offers stay rare and never appear on the
+<p>The device also keeps a few dates so that Plus offers stay rare and never appear on the
 wrong day: when the app last showed a Plus offer on its own or suggested a deeper reading or Plus
 after you rated a reading, when it showed the welcome Plus screen,
 whether it has shown the one-time streak card, the day of your last Luna evolution, gift or letter, the
@@ -511,7 +531,7 @@ sign out or delete your account.</p>
 step, opened Luna’s wardrobe, or picked a look in the wardrobe vote. These counts contain no account
 ID, device ID, or personal details. To count each phone once, a simple ‘already counted’ flag stays
 on your phone when you sign out or delete your account, and is removed when you delete the app.</p>
-<p>On iOS, your choice in <em>Settings → Sounds &amp; Vibrations → Vibrations</em> is kept only on
+<p>Your choice in <em>Settings → Sounds &amp; Vibrations → Vibrations</em> is kept only on
 the device. It stays when you sign out or delete your account, and is removed when you delete the
 app.</p>
 <p>When account deletion starts, we create a small security record associated with the account
@@ -527,8 +547,8 @@ the fact that you filed it — is kept after your account is deleted, because we
 abuse and to show we did. If shared content was reported, a copy of that shared journey and its
 entries is kept with the report for the same reason. Deleting your account also ends your
 friendships, so every shared journey you took part in is deleted for the other member too, as
-described in section 5. On iOS, the purchase record of each reading you bought is also kept,
-without your account linked to it, as described under Apple in section 7.</p>
+described in section 5. The purchase record of each reading you bought is also kept,
+without your account linked to it, as described under Apple and Google Play in section 7.</p>
 <p><strong>Cancel subscriptions separately.</strong> Deleting your Manifestle account or the app does not cancel an active subscription; billing continues until you cancel through the store. Before deleting your account, cancel it in <a href="https://apps.apple.com/account/subscriptions/">App Store subscriptions</a> or <a href="https://play.google.com/store/account/subscriptions">Google Play subscriptions</a>, using the store account that made the purchase. For help with account deletion, use the contact below.</p>
 <p>Deleting the app alone does not request deletion of your cloud account or its data.
 Use Delete Manifestle Account, or write to
