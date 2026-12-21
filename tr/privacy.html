@@ -374,7 +374,9 @@ yeni olayları durdurur; daha önce gönderilmiş olayları geri çağırmaz. Tu
 doğrudan Meta veya TikTok’a başvurabilirsin.</p>
 <p>iOS’ta izlemeye izin versen de vermesen de uygulama, gizliliği koruyan bir ilişkilendirme sistemi
 olan Apple SKAdNetwork’ü de günceller: Apple, bir reklamın yüklemeye yol açtığını ve kaba bir satın
-alma değerini reklam ağına seni veya cihazını tanımlamadan bildirir. Yine iOS’ta, izleme izni
+alma değerini reklam ağına seni veya cihazını tanımlamadan bildirir. Telefon bu değeri (0 ile 3
+arasında tek bir sayı) çıkış yaptığında veya hesabını sildiğinde saklar; uygulamayı sildiğinde bu
+değer de kaldırılır. Yine iOS’ta, izleme izni
 gerekmeden uygulama, 7. bölümde anlatıldığı gibi RevenueCat’e bir Apple Ads ilişkilendirme belirteci
 iletir.</p>
 <ul>
@@ -412,7 +414,8 @@ iletir.</p>
       tanımlayıcıları) anonim bir RevenueCat müşteri kimliğiyle alır. Manifestle Plus’ın yoksa,
       Manifestle Plus ekranı sana her gösterildiğinde ekranın uygulamanın neresinde ve ne zaman
       açıldığını, hangi Plus planlarını gösterdiğini de aynı kimlik ve o uygulama oturumuna ait
-      rastgele bir kimlikle alır. Manifestle hesap kimliğini, adını veya e-postanı almaz; ancak
+      rastgele bir kimlikle alır. iPhone’da Manifestle Plus’ı bu ekrandan satın alırsan, ekranın
+      uygulamanın neresinde açılmış olduğunu ve satın alma gününü de alır. Manifestle hesap kimliğini, adını veya e-postanı almaz; ancak
       bir satın almanın mağaza kaydı, aşağıda Apple ve Google Play başlıklarında anlatılan hesap kodunu taşıyabilir.
       iPhone’da uygulama RevenueCat’e aynı kimlikle bir Apple ilişkilendirme belirteci de gönderir
       (izleme izni gerekmez). RevenueCat bunu, yüklemeye bir Apple Ads reklamının yol açıp açmadığını

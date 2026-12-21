@@ -366,7 +366,9 @@ new events; it does not recall events already sent. You can ask Meta or TikTok d
 they hold.</p>
 <p>On iOS, whether or not you allow tracking, the app also updates Apple’s SKAdNetwork, a
 privacy-preserving attribution system: Apple tells the ad network that an ad led to an install and
-gives a coarse purchase value, without identifying you or your device. Also on iOS, without
+gives a coarse purchase value, without identifying you or your device. The phone keeps that value
+(a single number from 0 to 3) when you sign out or delete your account, and it is removed when you
+delete the app. Also on iOS, without
 needing tracking permission, the app passes an Apple Ads attribution token to RevenueCat, as
 described in section 7.</p>
 <ul>
@@ -403,7 +405,8 @@ described in section 7.</p>
       transaction dates and identifiers) with an anonymous RevenueCat customer ID. If you don’t
       have Manifestle Plus, each time the Manifestle Plus screen is shown to you it also receives
       where in the app it opened, when, and which Plus plans it showed, with the same ID and a
-      random ID for that app session. It does not receive your Manifestle account id, name, or
+      random ID for that app session. On iPhone, if you buy Manifestle Plus on that screen, it also
+      receives where in the app the screen had opened and the day. It does not receive your Manifestle account id, name, or
       email, but the store’s record of a purchase can carry the account code described under
       Apple and Google Play below. On iPhone, the app also sends RevenueCat, with the same ID, an Apple attribution
       token (no tracking permission is needed). RevenueCat uses it to learn from Apple whether an
